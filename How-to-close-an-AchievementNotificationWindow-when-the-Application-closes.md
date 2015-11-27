@@ -20,4 +20,10 @@ If you do not call this constructor you currently have to do the following to cl
         {
             w.Completed -= W_Completed;
         }
+
+        private void Window_Closed(object sender, System.EventArgs e)
+        {
+            if(w != null)
+                w.Close();
+        }
 ***
