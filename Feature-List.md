@@ -9,4 +9,4 @@
   * shows every Achievement grouped into locked and unlocked achievements
   * Hides description and icons of locked achievements
 
-**for coming features take a look at the [issues page][https://github.com/sebingel/sharpchievements/issues]**
+**for coming features take a look at the [issues page](https://github.com/sebingel/sharpchievements/issues)**
