@@ -33,9 +33,17 @@ AchievementManager.GetInstance().RegisterAchievement(a);
 
 2.  **The Titel**
     The Titel of the Achievement which should give a short description or the name of the `Achievement` object.
+    The Titel is shown in the `AchievementNotificationWindow` and the `AchievementControl`.
 
 3.  **The Description**
+    The Description should be a more detailed description of the `Achievement`.
+    It is also shown in the `AchievementNotificationWindow` and the `AchievementControl`.
 
 4.  **The `AchievementCondition` or a `List<AchievementCondition>`**
+    At least one `AchievementCondition` is needed in order to be ale to unlock an `Achievement`.
+
+5.  **The Imagepath** (optional)
+    `URI` or whatever to an image that is also shown in the `AchievementNotificationWindow` and the `AchievementControl`.
+
 
 **TO BE CONTINUED**
