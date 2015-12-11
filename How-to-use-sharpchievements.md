@@ -3,6 +3,9 @@ You just need to register an `Achievement` and some `AchievementConditions` in t
 
 Lets begin with creating an `AchievementCondition`:
 
+`AchievementCondition`
+----------------------
+
 ``` c#
 AchievementCondition aC = new AchievementCondition("This is the Titel", "aCKey", 5);
 AchievementManager.GetInstance().RegisterAchievementCondition(aC);
@@ -20,6 +23,9 @@ An `AchievmentCondition` describes what has to be done to progress in the comple
     Defines how often a key has to be called to unlock the `AchievementCondition`.
 
 Now after creating an `AchievementCondition` and registering it in the `AchievementManager` we need the `Achievement` that we want to unlock by progressing with our `AchievementCondition`:
+
+`Achievement`
+-------------
 
 ``` c#
 Achievement a = new Achievement("The Title", "The Description", aC, "/sebingel.sharpchievements;component/Images/award71.png");
@@ -45,5 +51,14 @@ AchievementManager.GetInstance().RegisterAchievement(a);
 5.  **The Imagepath** (optional)
     `URI` or whatever to an image that is also shown in the `AchievementNotificationWindow` and the `AchievementControl`.
 
+Now we have created an `AchievementCondition` and an `Achievement` and registered both with the `AchievementManager`.
+We are now ready and set to track some progress:
+
+AchievementManager
+------------------
+The `AchievementManager` is a Singleton class that needs to know every `Achievement` and every `AchievementCondition` you want to track.
+Tracking progress is as easy as `AchievementManager.GetInstance().ReportProgress("aCkey")`. This reports progress for an `AchievementCondition` with the key "aCkey".
+Making progress with an `AchievementCondition` counts toward the counter given in the constructor. When the counter reaches the given value the `AchievementCondition` counts as unlocked. When every `AchievementCondition` of an `Achievement` is unlocked the `Achievement` itself counts as unlocked.
+When an `Achievement` is unlocked the `AchievementManager` fires the event `AchievementCompleted`.
 
 **TO BE CONTINUED**
