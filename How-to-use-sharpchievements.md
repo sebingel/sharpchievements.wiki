@@ -28,7 +28,7 @@ Now after creating an `AchievementCondition` and registering it in the `Achievem
 -------------
 
 ``` c#
-Achievement a = new Achievement("The Title", "The Description", aC, "/sebingel.sharpchievements;component/Images/award71.png");
+Achievement a = new Achievement("a", "The Title", "The Description", aC, "/sebingel.sharpchievements;component/Images/award71.png");
 AchievementManager.GetInstance().RegisterAchievement(a);
 ```
 
@@ -54,11 +54,42 @@ AchievementManager.GetInstance().RegisterAchievement(a);
 Now we have created an `AchievementCondition` and an `Achievement` and registered both with the `AchievementManager`.
 We are now ready and set to track some progress:
 
-AchievementManager
+`AchievementManager`
 ------------------
-The `AchievementManager` is a Singleton class that needs to know every `Achievement` and every `AchievementCondition` you want to track.
-Tracking progress is as easy as `AchievementManager.GetInstance().ReportProgress("aCkey")`. This reports progress for an `AchievementCondition` with the key "aCkey".
-Making progress with an `AchievementCondition` counts toward the counter given in the constructor. When the counter reaches the given value the `AchievementCondition` counts as unlocked. When every `AchievementCondition` of an `Achievement` is unlocked the `Achievement` itself counts as unlocked.
-When an `Achievement` is unlocked the `AchievementManager` fires the event `AchievementCompleted`.
 
-**TO BE CONTINUED**
+The `AchievementManager` is a Singleton class that needs to know every `Achievement` and every `AchievementCondition` you want to track.
+Tracking progress is as easy as `AchievementManager.GetInstance().ReportProgress("aCkey")`. This reports progress for an `AchievementCondition` with the key "*aCkey*".
+Making progress with an `AchievementCondition` counts toward the counter given in the constructor of the `AchievementCondition`. When the counter reaches the given value the `AchievementCondition` counts as unlocked. When every `AchievementCondition` of an `Achievement` is unlocked the `Achievement` itself counts as unlocked.
+When an `Achievement` is unlocked the `AchievementManager` fires the event `AchievementCompleted`.
+The `AchievementManager` also provides a method to delete `Achievements`: `AchievementManager.GetInstance().DeleteAchievementByUniqueId("a")` deletes the `Achievement` with the uniqueId "*a*" and `AchievementManager.GetInstance().Reset()` deletes every registered `Achievement` and every registered `AchievementCondition`.
+
+Conclusion
+----------
+
+``` c#
+using sebingel.sharpchievements;
+
+namespace MyAchievementTest
+{
+    public class Program
+    {
+        static void Main()
+        {
+            AchievementManager am = AchievementManager.GetInstance();
+
+            AchievementCondition aC = new AchievementCondition("aC", "aCKey", 1);
+            AchievementManager.GetInstance().RegisterAchievementCondition(aC);
+
+            Achievement a = new Achievement("a", "The Title", "The Description", aC);
+            AchievementManager.GetInstance().RegisterAchievement(a);
+
+            am.RegisterAchievementCondition(aC);
+            am.RegisterAchievement(a);
+
+            am.ReportProgress("aCKey");
+        }
+    }
+}
+```
+
+That is everything you need to track and unlock your first achievement!
