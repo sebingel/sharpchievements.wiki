@@ -1,0 +1,3 @@
+To show the user an overview of all achievements he has and/or can unlock you can use the `AchievementOverviewControl`.
+You just have to create an instance of `AchievementOverviewControl` and display it somewhere in you WPF application. The `UserControl` will do everything else for you: via the `AchievementManager` the `AchievementOverviewControl` will create a view of all known achievements and will display them grouped by their unlocked state.
+If you intend of keeping the control open while achievements are unlocked you need to call the `Refresh()` method every once in a while.
